@@ -589,11 +589,11 @@ def get_technicals(ticker):
 
 def get_stock_recommendation(ticker, financials):
     """
-    Uses GPT-5 to get a buy, sell, or short-sell recommendation for a stock.
+    Uses GPT-5.6 to get a buy, sell, or short-sell recommendation for a stock.
     """
     try:
         response = openai.chat.completions.create(
-            model="gpt-5", 
+            model="gpt-5.6-sol",
             messages=[
                 {"role": "system", "content": "You are a financial analyst. Provide a 'BUY' or 'SELL' recommendation for the given stock ticker and a brief, one-sentence justification. Start your response with one of the keywords: BUY or SELL."},
                 {"role": "user", "content": f"Should I invest in {ticker}? The financials are as follows: {financials}. Provide a recommendation."}
@@ -606,11 +606,11 @@ def get_stock_recommendation(ticker, financials):
     
 def get_auto_stock_recommendation(ticker, financials, socials, news, government_trades, polymarket_data):
     """
-    Uses GPT-5 to get a buy, sell, or short-sell recommendation for a stock.
+    Uses GPT-5.6 to get a buy, sell, or short-sell recommendation for a stock.
     """
     try:
         response = openai.chat.completions.create(
-            model="gpt-5", 
+            model="gpt-5.6-sol",
             messages=[
                 {"role": "system", "content": "You are a financial analyst. Provide a 'BUY' or 'SELL' recommendation for the given stock ticker and a brief, one-sentence justification. Start your response with one of the keywords: BUY or SELL."},
                 # UPDATED USER PROMPT:
@@ -628,7 +628,7 @@ def get_auto_stock_recommendation(ticker, financials, socials, news, government_
     
 def hedge_portfolio():
     """
-    Analyzes the current portfolio, gets a hedge proposal from GPT-5,
+    Analyzes the current portfolio, gets a hedge proposal from GPT-5.6,
     and returns the proposal as a dictionary. It can handle various listed assets.
     """
     # 1. Load and validate the current portfolio.
@@ -651,7 +651,7 @@ def hedge_portfolio():
     
     holdings_str = ", ".join([f"{shares} shares of {ticker}" for ticker, shares in current_positions.items()])
 
-    # 2. Construct prompt and call GPT-5 for a hedging strategy.
+    # 2. Construct prompt and call GPT-5.6 for a hedging strategy.
     try:
         prompt_content = f"""
         Given the following equity portfolio: {holdings_str}.
@@ -662,7 +662,7 @@ def hedge_portfolio():
         """
         
         response = openai.chat.completions.create(
-            model="gpt-5", 
+            model="gpt-5.6-sol",
             messages=[
                 {"role": "system", "content": "You are an expert hedge fund analyst. You provide concise, actionable hedging strategies in a specific format."},
                 {"role": "user", "content": prompt_content}
@@ -696,7 +696,7 @@ def get_company_name(ticker):
         return ticker
 
 def generate_google_trends_queries(ticker, company_name):
-    """Uses GPT-4 to generate relevant search queries for Google Trends."""
+    """Uses GPT-5.6 to generate relevant search queries for Google Trends."""
     
     prompt = f"""
     Act as a financial analyst. For the company {company_name} ({ticker}), generate exactly 5 distinct Google search queries that could act as leading indicators for stock price movements.
@@ -706,7 +706,7 @@ def generate_google_trends_queries(ticker, company_name):
     """
     try:
         response = openai.chat.completions.create(
-            model="gpt-4-turbo",
+            model="gpt-5.6-sol",
             messages=[
                 {"role": "system", "content": "You are a helpful financial analyst assistant."},
                 {"role": "user", "content": prompt}

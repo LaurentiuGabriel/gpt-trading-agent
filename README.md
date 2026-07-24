@@ -3,14 +3,14 @@
 **_tldr:_** You can now use the SaaS version of this agent which is available on <a href=https://aivestor.tech>aivestor.tech</a>. You can still use this OSS version of the agent following the steps below. 
 I was just curious if AI can hallucinate where the market is going.
 
-This agent uses Perplexity, GPT-5, QuantiQ.live and Alpaca to find small-cap stocks, provide analysis and recommendations, book orders on these stocks and track the performance of the portfolio. I also added Streamlit for a better user experience. 
+This agent uses Perplexity, GPT-5.6, QuantiQ.live and Alpaca to find small-cap stocks, provide analysis and recommendations, book orders on these stocks and track the performance of the portfolio. I also added Streamlit for a better user experience. 
 
 ## Features
 - AI-Driven Stock Discovery: Uses the Perplexity AI API to find interesting micro and small-cap US stocks.
 
 - In-Depth Financial Analysis: Fetches detailed financial data for specific tickers using the Quantiq API.
 
-- Intelligent Recommendations: Employs OpenAI's GPT-4o to analyze the financial data and provide BUY, SELL, or SHORT recommendations with justifications.
+- Intelligent Recommendations: Employs OpenAI's GPT-5.6 to analyze the financial data and provide BUY, SELL, or SHORT recommendations with justifications.
 
 - Interactive Chat Interface: A user-friendly chat allows you to request stock ideas and analysis.
 
@@ -111,7 +111,7 @@ This is the main interactive page. You can use natural language to ask the AI an
 
 - "find stocks": The assistant will use Perplexity AI to suggest a list of small-cap tickers.
 
-- "analyze AAPL": The assistant will fetch financial data for the specified ticker (e.g., AAPL), use GPT-4o to analyze it, and provide a recommendation. If the recommendation is actionable (BUY, SELL, SHORT), a button will appear to execute the trade.
+- "analyze AAPL": The assistant will fetch financial data for the specified ticker (e.g., AAPL), use GPT-5.6 to analyze it, and provide a recommendation. If the recommendation is actionable (BUY, SELL, SHORT), a button will appear to execute the trade.
 
 - "sell AAPL": If you have a position in the specified ticker, the assistant will ask for confirmation and provide a button to execute the sale.
 
@@ -119,7 +119,7 @@ This is the main interactive page. You can use natural language to ask the AI an
 
 - "get technicals {ticker}" - calculates the major technical indicators and shows them in nice graphs.
 
-- "get trends {ticker}" - uses GPT-4 to create Google searches related to the {ticker} and checks Google Trends for these queries.
+- "get trends {ticker}" - uses GPT-5.6 to create Google searches related to the {ticker} and checks Google Trends for these queries.
 
 - "hedge" - Proposes a hedging strategy for your portfolio. Example output: 🛡️ Hedge Proposal: To hedge your portfolio, I recommend buying XYZ.
 Justification: Diversifies risk exposure to tech-heavy positions.
