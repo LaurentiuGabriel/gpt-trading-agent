@@ -711,8 +711,13 @@ def generate_google_trends_queries(ticker, company_name):
                 {"role": "system", "content": "You are a helpful financial analyst assistant."},
                 {"role": "user", "content": prompt}
             ],
-            temperature=0.7,
-            max_tokens=100,
+            # GPT-5.6 is a reasoning model: `temperature` is unsupported, and
+            # `max_tokens` is replaced by `max_completion_tokens`, which also
+            # covers reasoning tokens. Keep effort low for this simple
+            # query-generation task and leave ample headroom so reasoning
+            # tokens don't consume the whole budget and yield an empty reply.
+            reasoning_effort="low",
+            max_completion_tokens=2000,
         )
         query_string = response.choices[0].message.content
         queries = [q.strip() for q in query_string.split(',')]
