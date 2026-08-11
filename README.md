@@ -1,6 +1,7 @@
 # AI Trading Agent
 
 **_tldr:_** You can now use the SaaS version of this agent which is available on <a href=https://aivestor.tech>aivestor.tech</a>. You can still use this OSS version of the agent following the steps below. 
+
 I was just curious if AI can hallucinate where the market is going.
 
 This agent uses Perplexity, GPT-5.6, QuantiQ.live and Alpaca to find small-cap stocks, provide analysis and recommendations, book orders on these stocks and track the performance of the portfolio. I also added Streamlit for a better user experience. 
